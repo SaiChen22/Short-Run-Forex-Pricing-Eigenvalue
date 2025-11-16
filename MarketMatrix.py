@@ -26,5 +26,3 @@ def ForecastMatrix(n, spot_list):
     market_matrix[off_diagonal] = spot_list[:off_diagonal.sum()]
 
     return  market_matrix
-
-print(ForecastMatrix(3,[5,2,3,4,5,2]))
