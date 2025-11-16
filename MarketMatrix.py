@@ -1,6 +1,5 @@
 """
-Forecast Matrix
-The file is a function 
+Market Matrix
 
 Inputs:
 1) Number of currency pairs (n)
@@ -8,7 +7,7 @@ Inputs:
 -The list must have currency pairings in order
 
 Returns:
-1)An nxn matrix that represents the forecast spot matrix
+1)An nxn matrix that represents the spot market matrix
 
 """
 
@@ -27,3 +26,5 @@ def ForecastMatrix(n, spot_list):
     market_matrix[off_diagonal] = spot_list[:off_diagonal.sum()]
 
     return  market_matrix
+
+print(ForecastMatrix(3,[5,2,3,4,5,2]))
