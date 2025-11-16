@@ -17,7 +17,6 @@ np.set_printoptions(suppress=True, precision = 5)
 
 def MarketMatrix(n, spot_list):
 
-
     #create an identity matrix
     market_matrix = np.eye(n)
 
