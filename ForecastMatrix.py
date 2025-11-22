@@ -17,8 +17,6 @@ import numpy as np
 np.set_printoptions(suppress=True, precision = 5)
 
 def ForecastMatrix(n, spot_list):
-
-
     #create an identity matrix
     market_matrix = np.eye(n)
     forecast_matrix = np.eye(n)
