@@ -43,5 +43,3 @@ def ForecastMatrix(n, spot_list):
             forecast_matrix[i,j] = principle_eigenvector[j]/principle_eigenvector[i]
 
     return forecast_matrix
-
-print(ForecastMatrix(2,[0.8659,1.1549]))
