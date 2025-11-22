@@ -40,6 +40,6 @@ def ForecastMatrix(n, spot_list):
     #create forecast matrix
     for i in range(principle_eigenvector.shape[0]):
         for j in range(principle_eigenvector.shape[0]):
-            forecast_matrix[i,j] = principle_eigenvector[i]/principle_eigenvector[j]
+            forecast_matrix[i,j] = principle_eigenvector[j]/principle_eigenvector[i]
 
     return forecast_matrix
