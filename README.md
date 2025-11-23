@@ -61,16 +61,13 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur
 
 ### Methodology
 
-### 0. Data Acquisition
+### 0. Acquiring Our Data
 
-We begin by **scraping exchange rate data** for both **European**, **Asian**, and **North American** currency pairings.  
-The dataset includes:
+We used the Yahoo Finance library in Python to retrieve two years' worth of closing price data for all cross-pairs. We then exported the data into a CSV file and rounded all data points to 6 significant figures.
 
-- Daily spot and forward exchange rates
-- Time period consistent with the original paper (and extended where available)
-- Data sources from reputable financial databases or APIs
-
-Cleaned and structured datasets are saved for use in later analysis.
+- We retrieved data for all possible cross-pairs stemming from seven currencies (excluding identical pairs). 
+- The seven currencies we referenced were **AUD (Australian Dollar)**, **CAD (Canadian Dollar)**, **CHF (Swiss Franc)**, **EUR (Euro)**, **GBP (Pound Sterling)**, **JPY (Japanese Yen)**, and **USD (United States Dollar)**. 
+- The two years spanned from January 2nd, 2023, to December 31st, 2024.
 
 ---
 
