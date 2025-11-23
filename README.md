@@ -63,7 +63,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur
 
 ### 0. Data Acquisition
 
-We begin by **scraping exchange rate data** for both **European** and **North American** currency pairings.  
+We begin by **scraping exchange rate data** for both **European**, **Asian**, and **North American** currency pairings.  
 The dataset includes:
 
 - Daily spot and forward exchange rates
