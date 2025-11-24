@@ -8,8 +8,9 @@ Returns:
 currency_list(list of str): Ordered list of currency codes used to interpret matrix indices (e.g., ["CNY","HKD","JPY",...]).
 
 """
+import csv
+
 def CurrencyList(file_path):
-    import csv
     currency_set = set()
 
     with open(file_path, mode ='r')as file:
