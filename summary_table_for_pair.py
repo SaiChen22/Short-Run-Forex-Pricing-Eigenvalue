@@ -23,10 +23,11 @@ M_list (list of matrices): Each entry is Mt, the actual market matrix for date t
 Mstar_list (list of matrices): Each entry is M*t, the forecast matrix for date t.
 
 """
+import numpy as np
+import pandas as pd
 
 def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
-    import numpy as np
-    import pandas as pd
+    
     rows = []
     T = len(dates)
 
