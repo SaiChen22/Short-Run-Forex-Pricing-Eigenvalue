@@ -47,3 +47,40 @@ def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
     return pd.DataFrame(rows)
 from market_matrix import market_matrix
 from forecast_matrix import forecast_matrix
+import numpy as np
+import pandas as pd
+
+
+
+# ---------------------------------------------------
+# 3. Count H vs NH and compute hit rate
+# ---------------------------------------------------
+def hit_rate_from_summary(df, col_name="H/NH"):
+    """
+    df: DataFrame returned by summary_table_for_pair
+    returns: (hit_rate, n_H, n_NH, n_total_valid)
+    """
+    s = df[col_name].astype(str).str.strip().str.upper()
+
+    # Only H or NH are valid outcomes
+    valid = s[s.isin(["H", "NH"])]
+
+    n_H = (valid == "H").sum()
+    n_NH = (valid == "NH").sum()
+    n_total = len(valid)
+
+    hit_rate = n_H / n_total if n_total > 0 else float("nan")
+    return hit_rate, n_H, n_NH, n_total
+
+def evaluate_pair(dates, M_list, Mstar_list, i, j, pair_name):
+    """
+    Builds the summary table and prints directional accuracy for one pair.
+    """
+    df = summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name)
+    hit_rate, n_H, n_NH, n_total = hit_rate_from_summary(df)
+
+    print(f"Pair: {pair_name}")
+    print(f"H: {n_H}, NH: {n_NH}, Total valid: {n_total}")
+    print(f"Directional accuracy (hit rate): {hit_rate:.4f}")
+    return df, hit_rate
+
