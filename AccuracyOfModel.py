@@ -83,4 +83,45 @@ def evaluate_pair(dates, M_list, Mstar_list, i, j, pair_name):
     print(f"H: {n_H}, NH: {n_NH}, Total valid: {n_total}")
     print(f"Directional accuracy (hit rate): {hit_rate:.4f}")
     return df, hit_rate
+    # ---------------------------------------------------
+# 4. EXAMPLE: how to create M_list and Mstar_list
+# ---------------------------------------------------
+if __name__ == "__main__":
+    # >>> YOU fill these in with your real data <<<
+
+    n = 4  # number of currencies (matrix size)
+
+    # List of dates (length T)
+    dates = [
+        "01/05/09",
+        "01/19/09",
+        "02/16/09",
+        "03/27/09",
+        "05/06/09",
+        "06/16/09",
+    ]
+
+    # For each date t, you need a spot_list_t that fills the off-diagonal entries
+    # of the n x n matrix in row-major order. Example placeholder:
+    spot_lists = [
+        [...],  # spot rates at date 1
+        [...],  # spot rates at date 2
+        [...],
+        [...],
+        [...],
+        [...],
+    ]
+
+    # Build lists of market and forecast matrices over time
+    M_list = [MarketMatrix(n, spots_t) for spots_t in spot_lists]
+    Mstar_list = [ForecastMatrix(n, spots_t) for spots_t in spot_lists]
+
+    # Choose which pair (i, j) you want to evaluate
+    i, j = 0, 1           # example: row 0, column 1
+    pair_name = "C1/C2"   # put your pair label here, e.g. "USD/EUR"
+
+    table, hit_rate = evaluate_pair(dates, M_list, Mstar_list, i, j, pair_name)
+
+    # If you want to inspect the full table:
+    print(table)
 
