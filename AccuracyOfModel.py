@@ -45,8 +45,8 @@ def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
     })
 
     return pd.DataFrame(rows)
-from market_matrix import market_matrix
-from forecast_matrix import forecast_matrix
+from MarketMatrix import MarketMatrix
+from ForecastMatrix import ForecastMatrix
 import numpy as np
 import pandas as pd
 
