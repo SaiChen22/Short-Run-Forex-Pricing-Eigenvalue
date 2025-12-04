@@ -30,6 +30,21 @@ def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
             "M_{t+1} - M_t": round(delta_real, 6),
             "M*_t - M_t": round(delta_pred, 6),
             "H/NH": hnh
+            })
+
+    #Handle last row (no forecast available)
+    rows.append({
+        "Period t": T,
+        "Date": dates[-1],
+        "Pair": pair_name,
+        "M_t": round(float(M_list[-1][i, j]), 6),
+        "M*_t": round(float(Mstar_list[-1][i, j]), 6),
+        "M_{t+1} - M_t": "n/a",
+        "M*_t - M_t": "n/a",
+        "H/NH": "n/a"
+    })
+
+    return pd.DataFrame(rows)
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
