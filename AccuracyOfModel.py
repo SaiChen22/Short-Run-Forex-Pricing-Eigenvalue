@@ -50,7 +50,9 @@ def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
     return pd.DataFrame(rows)
 
 
-
+pd[row][7]
+for i in row
+    if  = "h"
 
     #
 
