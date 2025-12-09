@@ -43,7 +43,7 @@ def summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name):
 
         #Movement direction
         delta_real = m_t - m_next
-        delta_pred = m_star - m_next
+        delta_pred = m_t - m_star
         hnh = "H" if np.sign(delta_real) == np.sign(delta_pred) else "NH"
 
         rows.append({
