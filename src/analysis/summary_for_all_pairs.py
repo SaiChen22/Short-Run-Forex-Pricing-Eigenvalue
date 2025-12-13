@@ -13,13 +13,33 @@ Outputs:
 
 Each DataFrame is one summary table.
 """
-from FxCsvLoader import FxCsvLoader 
-from CurrencyList import CurrencyList
-from summary_table_for_pair import summary_table_for_pair
-from build_matrices_from_csv import build_matrices_from_csv
+from src.data.FxCsvLoader import FxCsvLoader 
+from src.data.CurrencyList import CurrencyList
+from src.analysis.summary_table_for_pair import summary_table_for_pair
+from src.models.build_matrices_from_csv import build_matrices_from_csv
 
 
-def summary_for_all_pairs(file_path):
+def summary_for_all_pairs(file_path, save_to_csv=True, output_dir="summary_outputs"):
+    """
+    Generate summary tables for all currency pairs.
+    
+    Parameters:
+    -----------
+    file_path : str
+        Path to the CSV file with forex data
+    save_to_csv : bool, optional
+        Whether to save results to CSV files (default: True)
+    output_dir : str, optional
+        Directory to save output files (default: "summary_outputs")
+    
+    Returns:
+    --------
+    dict
+        Dictionary of {pair_name: DataFrame}
+    """
+    import os
+    import glob
+    
     #Load data
     parsed_data = FxCsvLoader(file_path)
     dates = list(parsed_data.keys())
@@ -38,50 +58,41 @@ def summary_for_all_pairs(file_path):
                 pair_name = f"{currency_list[i]}/{currency_list[j]}"
                 summary_df = summary_table_for_pair(dates, M_list, Mstar_list, i, j, pair_name)
                 all_summaries[pair_name] = summary_df
+    
+    # Save to CSV files if requested
+    if save_to_csv:
+        os.makedirs(output_dir, exist_ok=True)
+        
+        # Delete all old CSV files from previous run
+        old_csv_files = glob.glob(os.path.join(output_dir, "*.csv"))
+        for old_file in old_csv_files:
+            os.remove(old_file)
+        
+        # Delete old combined text file if it exists
+        combined_output = os.path.join(output_dir, "all_summaries.txt")
+        if os.path.exists(combined_output):
+            os.remove(combined_output)
+        
+        # Save each pair's summary to a separate CSV file
+        for pair, df in all_summaries.items():
+            safe_pair_name = pair.replace("/", "_")
+            output_file = os.path.join(output_dir, f"{safe_pair_name}_summary.csv")
+            df.to_csv(output_file, index=False)
+        
+        # Save combined text file
+        with open(combined_output, 'w') as f:
+            for pair, df in all_summaries.items():
+                f.write(f"Summary for {pair}:\n")
+                f.write(df.to_string(index=False))
+                f.write("\n\n")
 
     return all_summaries
 
 #Use case example
 if __name__ == "__main__":
-    import os
-    import glob
-    
-    file_path = "yfinance_spot_data.csv"
-    all_summaries = summary_for_all_pairs(file_path)
-    
-    # Create output directory if it doesn't exist
-    output_dir = "summary_outputs"
-    os.makedirs(output_dir, exist_ok=True)
-    
-    # Delete all old CSV files from previous run
-    old_csv_files = glob.glob(os.path.join(output_dir, "*.csv"))
-    for old_file in old_csv_files:
-        os.remove(old_file)
-        print(f"Removed old file: {old_file}")
-    
-    # Delete old combined text file if it exists
-    combined_output = os.path.join(output_dir, "all_summaries.txt")
-    if os.path.exists(combined_output):
-        os.remove(combined_output)
-        print(f"Removed old file: {combined_output}")
-    
-    # Save each pair's summary to a separate CSV file
-    for pair, df in all_summaries.items():
-        # Replace "/" with "_" for valid filename
-        safe_pair_name = pair.replace("/", "_")
-        output_file = os.path.join(output_dir, f"{safe_pair_name}_summary.csv")
-        df.to_csv(output_file, index=False)
-        print(f"Saved summary for {pair} to {output_file}")
-    
-    # Also save a combined text file with all summaries
-    combined_output = os.path.join(output_dir, "all_summaries.txt")
-    with open(combined_output, 'w') as f:
-        for pair, df in all_summaries.items():
-            f.write(f"Summary for {pair}:\n")
-            f.write(df.to_string(index=False))
-            f.write("\n\n")
-    
-    print(f"\nAll summaries also saved to {combined_output}")
+    file_path = "data/yfinance_spot_data.csv"
+    all_summaries = summary_for_all_pairs(file_path, save_to_csv=True)
+    print(f"Generated and saved summaries for {len(all_summaries)} currency pairs")
 
 """
 Sample Output:

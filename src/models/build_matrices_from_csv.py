@@ -11,9 +11,9 @@ Returns:
 - Mstar_list (list of matrices): Each entry is M*t, the forecast matrix for date t.
 """
 def build_matrices_from_csv(file_path, n):
-    from FxCsvLoader import FxCsvLoader
-    from MarketMatrix import MarketMatrix
-    from ForecastMatrix import ForecastMatrix
+    from src.data.FxCsvLoader import FxCsvLoader
+    from src.models.MarketMatrix import MarketMatrix
+    from src.models.ForecastMatrix import ForecastMatrix
 
     # Load data from CSV
     parsed_data = FxCsvLoader(file_path)

@@ -45,8 +45,8 @@ The project is currently in the initial phases and data gathering
 We currently are working on the data gathering phase of the project.
 
 - **Current Version:** v0.1.0
-- **Development Stage:** Data gathering and initial implementation
-- **Last Updated:** 11/08/2025
+- **Development Stage:** Wrapping Up
+- **Last Updated:** 12/12/2025
 
 ### Project Roadmap
 
@@ -130,40 +130,115 @@ _Figure 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae 
 
 ## 7. Repository Structure
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed posuere consectetur est at lobortis. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Curabitur blandit tempus porttitor. Aenean lacinia bibendum nulla sed consectetur.
-
 ### Directory Overview
 
-```plaintext
-
-project-root/
+```
+Short-Run-Forex-Eigenvalue-Pricing/
+├── src/                          # Source code modules
+│   ├── data/                     # Data loading and utilities
+│   │   ├── yfinance_spot_data.py # Download forex data from Yahoo Finance
+│   │   ├── FxCsvLoader.py        # Load and parse CSV forex data
+│   │   └── CurrencyList.py       # Extract currency list from data
+│   │
+│   ├── models/                   # Matrix models and calculations
+│   │   ├── MarketMatrix.py       # Build market matrix from spot data
+│   │   ├── ForecastMatrix.py     # Generate forecast matrix using eigenvectors
+│   │   └── build_matrices_from_csv.py  # Build time-series matrices
+│   │
+│   └── analysis/                 # Analysis and summary functions
+│       ├── summary_table_for_pair.py   # Generate summary for single pair
+│       ├── summary_for_all_pairs.py    # Generate summaries for all pairs
+│       └── AugmentedDickeyFuller.py    # Statistical tests
 │
-├── data/ — Lorem ipsum dolor sit amet, consectetur adipiscing elit
-│   ├── raw/ — Original data sources
-│   ├── processed/ — Cleaned and prepared data
-│   └── external/ — External datasets or references
+├── scripts/                      # Executable scripts
+│   └── forex_pipeline.py         # Main pipeline script
 │
-├── notebooks/ — Jupyter or research notebooks
+├── data/                         # Data files
+│   ├── yfinance_spot_data.csv    # Downloaded forex spot data
+│   └── adf_test_results_capped.csv
 │
-├── src/ — Main source code for the project
-│   ├── __init__.py
-│   ├── module_one.py — Example module with placeholder logic
-│   └── module_two.py
+├── results/                      # Analysis results
+│   ├── hit_rate.py              # Calculate hit rates
+│   ├── visualize_hit_rate.py    # Visualize hit rate results
+│   ├── hit_rate_results.csv     # Hit rate calculations
+│   └── hit_rate_visualization.png
 │
-├── tests/ — Unit and integration tests
+├── summary_outputs/              # Summary tables for all pairs
+│   ├── *_summary.csv            # Individual pair summaries
+│   └── all_summaries.txt        # Combined summary file
 │
-├── results/ — Output files, generated results, or models
+├── test/                         # Unit and integration tests
 │
-├── docs/ — Project documentation and references
-│
-├── requirements.txt — Project dependencies
-├── README.md — Main documentation file
-└── LICENSE — Licensing information
+└── README.md                     # This file
 ```
 
-### Notes
+### Quick Start
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean lacinia bibendum nulla sed consectetur. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Sed posuere consectetur est at lobortis. Donec ullamcorper nulla non metus auctor fringilla.
+#### Run Complete Pipeline
+
+```bash
+# Run from project root
+python scripts/forex_pipeline.py --start 2020-01-02 --end 2025-01-02
+```
+
+This will:
+1. Download forex data from Yahoo Finance
+2. Generate summary tables for all currency pairs
+3. Calculate hit rates
+4. Create visualizations
+
+#### Run Individual Components
+
+```bash
+# Download data only
+python -m src.data.yfinance_spot_data
+
+# Generate summaries only
+python -m src.analysis.summary_for_all_pairs
+
+# Calculate hit rates
+cd results && python hit_rate.py
+
+# Create visualizations
+cd results && python visualize_hit_rate.py
+```
+
+### Module Descriptions
+
+#### Data Module (`src/data/`)
+- **yfinance_spot_data.py**: Downloads historical forex data for 7 major currencies (AUD, CAD, CHF, EUR, GBP, JPY, USD) from Yahoo Finance
+- **FxCsvLoader.py**: Parses CSV files into dictionary format
+- **CurrencyList.py**: Extracts unique currency names from forex pairs
+
+#### Models Module (`src/models/`)
+- **MarketMatrix.py**: Creates market matrix from spot prices
+- **ForecastMatrix.py**: Generates forecast matrix using eigenvalue/eigenvector method
+- **build_matrices_from_csv.py**: Builds complete time-series of market and forecast matrices
+
+#### Analysis Module (`src/analysis/`)
+- **summary_table_for_pair.py**: Generates detailed summary comparing predictions vs actual movements for a single currency pair
+- **summary_for_all_pairs.py**: Generates summaries for all currency pairs
+- **AugmentedDickeyFuller.py**: Performs statistical tests on forex data
+
+#### Scripts
+- **forex_pipeline.py**: Main orchestration script that runs the complete analysis pipeline
+
+#### Results
+- **hit_rate.py**: Calculates prediction accuracy (hit rate) for all currency pairs
+- **visualize_hit_rate.py**: Creates comprehensive visualizations of hit rate performance
+
+### Output Files
+
+- `data/yfinance_spot_data.csv`: Raw forex spot data
+- `summary_outputs/*.csv`: Individual summary tables for each currency pair
+- `results/hit_rate_results.csv`: Hit rate statistics for all pairs
+- `results/hit_rate_visualization.png`: Visualizations of hit rate performance
+
+### Requirements
+
+```bash
+pip install pandas numpy yfinance matplotlib seaborn
+```
 
 ## 8. Authors & Acknowledgements
 
