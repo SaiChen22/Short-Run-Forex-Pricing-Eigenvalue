@@ -10,7 +10,7 @@ import seaborn as sns
 import numpy as np
 from hit_rate import calculate_hit_rate
 
-def visualize_hit_rates():
+def visualize_hit_rates(start_date=None, end_date=None):
     # Read the hit rate results
     df = pd.read_csv('hit_rate_results.csv')
     
@@ -139,8 +139,13 @@ def visualize_hit_rates():
     
     ax6.set_title('Performance Statistics', fontsize=12, fontweight='bold', pad=20)
     
-    plt.suptitle('Hit Rate Analysis - Currency Pair Predictions', 
-                fontsize=16, fontweight='bold', y=0.995)
+    # Create title with date range if provided
+    if start_date and end_date:
+        title = f'Hit Rate Analysis - Currency Pair Predictions\n{start_date} to {end_date}'
+    else:
+        title = 'Hit Rate Analysis - Currency Pair Predictions'
+    
+    plt.suptitle(title, fontsize=16, fontweight='bold', y=0.995)
     plt.tight_layout()
     
     # Save figure
