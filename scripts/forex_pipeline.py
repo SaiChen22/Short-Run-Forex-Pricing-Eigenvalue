@@ -102,7 +102,7 @@ def run_pipeline(start_date, end_date, data_file='data/yfinance_spot_data.csv'):
         from results.visualize_hit_rate import visualize_hit_rates
         
         os.chdir(results_dir)
-        visualize_hit_rates()
+        visualize_hit_rates(start_date=start_date, end_date=end_date)
         os.chdir(original_dir)
         
         print("✓ Visualizations saved")
