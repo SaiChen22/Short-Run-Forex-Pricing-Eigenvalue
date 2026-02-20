@@ -124,7 +124,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero
 
 #### Example Visual
 
-![Placeholder Image](https://github.com/BaruchFQETeam/Short-Run-Forex-Eigenvalue-Pricing/blob/main/results/hit_rate_visualization.png?raw=true)
+![Placeholder Image](https://github.com/SaiChen22/Short-Run-Forex-Pricing-Eigenvalue/blob/main/results/hit_rate_visualization.png)
 
 _Figure 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue._
 
